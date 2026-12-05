@@ -2,8 +2,7 @@ import os
 import torch
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODEL_DIR = os.path.join(BASE_DIR, "model")
+MODEL_ID = "Stacyanne/gikuyu-ai-model"
 
 LANG_MAP = {
     "Kikuyu": "kik_Latn",
@@ -12,7 +11,7 @@ LANG_MAP = {
 }
 
 class ThiomiTranslator:
-    def __init__(self, model_path=MODEL_DIR):
+    def __init__(self, model_path=MODEL_ID):
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.tokenizer = AutoTokenizer.from_pretrained(model_path)
         self.model = AutoModelForSeq2SeqLM.from_pretrained(
