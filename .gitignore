@@ -1,0 +1,20 @@
+
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.venv/
+venv/
+env/
+.DS_Store
+*.log
+
+# Temporary Streamlit files
+.streamlit/secrets.toml
+
+# Large model files
+*.safetensors
+*.bin
+*.pt
+*.pth
+.gradio/
